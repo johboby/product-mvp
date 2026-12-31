@@ -1,0 +1,104 @@
+{
+  "product": "量化控制回路速率约束体检 MVP",
+  "version": "0.2.0",
+  "params": {
+    "dt": 0.2,
+    "du_eff": 0.55,
+    "Q": 0.2,
+    "W": 0.218359,
+    "u_max": 1.6,
+    "K1": 0.64508145,
+    "K2": 1.01881023,
+    "K3": 0.8,
+    "iters": 100,
+    "n_traj": 200,
+    "n_steps": 20,
+    "tol": 1e-08
+  },
+  "verdict": {
+    "verdict": "REVIEW",
+    "severity": "warn",
+    "title": "外逼近保守性，需复核",
+    "reason": "上界 0.5713 > du_eff 0.5500，但一步真实 0.5262 未越限且 soundness 成立；超界来自方向集/模板外逼近，不是物理违反。",
+    "actions": [
+      "加密方向集或换模板后重跑",
+      "若需放行结论，补实测标定与硬件在环验证"
+    ]
+  },
+  "evidence": {
+    "ap_invariant_with_K": true,
+    "ap_max_abs_diff": 0.0,
+    "nu": 9,
+    "soundness_holds": true,
+    "sup_rate_max": 0.571259,
+    "one_step_true_ky_peak": 0.526189,
+    "multi_step_free_ky_peak": 0.55,
+    "clipped": [
+      "rate+",
+      "rate-"
+    ],
+    "clipped_rate": true,
+    "cap_closed": false,
+    "fixpoint_status": "maxiter",
+    "fixpoint_iterations": 100,
+    "fixpoint_last_delta": 6.999042621580465e-05,
+    "volume_3d": 7.573,
+    "n_physical_init": 99,
+    "beta": [
+      1.399555,
+      1.236166,
+      1.343327,
+      1.194884,
+      0.956906,
+      1.2,
+      1.2,
+      1.394207,
+      1.240682,
+      0.55,
+      0.55
+    ],
+    "k3_scan": [
+      {
+        "k3": 0.4,
+        "cap_closed": false,
+        "sup_rate_max": 0.814117,
+        "volume": 7.7551
+      },
+      {
+        "k3": 0.58,
+        "cap_closed": false,
+        "sup_rate_max": 0.739529,
+        "volume": 9.1123
+      },
+      {
+        "k3": 0.8,
+        "cap_closed": false,
+        "sup_rate_max": 0.571259,
+        "volume": 7.573
+      },
+      {
+        "k3": 0.9,
+        "cap_closed": true,
+        "sup_rate_max": 0.519413,
+        "volume": 5.3986
+      },
+      {
+        "k3": 1.0,
+        "cap_closed": true,
+        "sup_rate_max": 0.429102,
+        "volume": 2.0477
+      },
+      {
+        "k3": 1.2,
+        "cap_closed": false,
+        "sup_rate_max": 0.731995,
+        "volume": 13.1155
+      }
+    ],
+    "n_closed_windows": 2
+  },
+  "scan_mode": false,
+  "disclaimer": "本结果是离线数值体检，不是形式化证明或安全认证材料。参数为用户输入的工程设定，未做实测标定；w 为合成 ±W 端点；闭环为数值仿真、非硬件在环；不动点是 H-rep 模板下的数值启发式。",
+  "elapsed_s": 1.39,
+  "digest": "84393ad2823e7d6e"
+}

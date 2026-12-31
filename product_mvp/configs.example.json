@@ -1,0 +1,7 @@
+[
+  {"label": "基准",     "params": {}},
+  {"label": "缩短周期", "params": {"dt": 0.05}},
+  {"label": "放宽限幅", "params": {"du_eff": 0.80}},
+  {"label": "细量化",   "params": {"Q": 0.10}},
+  {"label": "大周期",   "params": {"dt": 0.30}}
+]

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计空间扫描 · dt</title><style>
+:root{--paper:#faf9f6;--ink:#22262c;--muted:#5f6772;--faint:#8b9099;--line:#dcd8cf;
+--accent:#1d4e6f;--ok:#2f6b52;--warn:#b0792c;--critical:#98472e;--panel:#f2f0ea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px 70px}
+header{padding:42px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:26px;margin:8px 0 6px}h2{font-size:19px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.small{font-size:12.5px;color:var(--muted)}p{margin:0 0 10px}
+.verdict{border-left:5px solid var(--accent);padding:16px 20px;margin:20px 0;background:var(--panel)}
+.verdict.ok{border-color:var(--ok)}.verdict.warn{border-color:var(--warn)}
+.verdict.critical{border-color:var(--critical)}.verdict.info{border-color:var(--accent)}
+.vtag{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12px;
+ padding:2px 9px;border:1px solid currentColor;border-radius:10px;margin-right:10px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.critical{color:var(--critical)}.info{color:var(--accent)}
+h3{font-size:15px;margin:18px 0 6px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left}
+th{background:var(--panel);font-size:12px}
+figure{margin:14px 0}figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+figcaption{font-size:12px;color:var(--muted);padding:6px 2px}
+ul{margin:6px 0 12px;padding-left:22px}li{margin:3px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--panel);padding:1px 4px}
+.disc{border:1px dashed var(--critical);padding:12px 16px;margin:22px 0;font-size:12.5px;color:var(--muted)}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+@media print{.wrap{padding:0}}
+</style></head>
+<body><div class="wrap"><header>
+<p class="kicker">Design-space scan · MVP 0.2.0</p>
+<h1>设计空间扫描：dt</h1>
+<p class="small">扫描摘要 5e997b65bc40f063 ｜ 5 个点 ｜
+耗时 1.13s ｜ 基准值 0.2 ｜
+PASS 2 / REVIEW 1 /
+VIOLATION 2 / RECALIBRATE 0</p>
+</header>
+
+<div class="verdict critical">
+<b>扫描结论</b>
+<p style="margin-top:8px">上界区间 [0.3143, 0.8607]，
+最低点 dt=0.05；档位迁移 2 处；
+soundness 5/5 成立；
+上界随参数单调变化。</p>
+<p>上界对 K3 最敏感（±10% 扰动下最大变化 0.1025），建议优先增大该参数；4 个参数在 ±10% 内就能改变判定档位。</p></div>
+
+<figure><svg viewBox="0 0 900 380" role="img" aria-label="扫描曲线"><rect width="900" height="380" fill="#fff"/><text x="20" y="26" font-size="12" font-weight="700">dt 扫描：sound 上界 / 一步真实 / du_eff 限幅</text><line x1="70.0" y1="234.4" x2="850.0" y2="234.4" stroke="#eeeae2"/><text x="62.0" y="238.4" text-anchor="end" font-size="9" fill="#8b9099">0.2</text><line x1="70.0" y1="188.7" x2="850.0" y2="188.7" stroke="#eeeae2"/><text x="62.0" y="192.7" text-anchor="end" font-size="9" fill="#8b9099">0.4</text><line x1="70.0" y1="143.1" x2="850.0" y2="143.1" stroke="#eeeae2"/><text x="62.0" y="147.1" text-anchor="end" font-size="9" fill="#8b9099">0.6</text><line x1="70.0" y1="97.4" x2="850.0" y2="97.4" stroke="#eeeae2"/><text x="62.0" y="101.4" text-anchor="end" font-size="9" fill="#8b9099">0.8</text><line x1="70.0" y1="154.5" x2="850.0" y2="154.5" stroke="#98472e" stroke-width="2" stroke-dasharray="7,4"/><text x="850.0" y="147.5" text-anchor="end" font-size="10" font-weight="700" fill="#98472e">du_eff 0.55</text><polyline points="70.0,208.3 265.0,181.5 460.0,149.6 655.0,117.8 850.0,83.6" fill="none" stroke="#1d4e6f" stroke-width="2.4"/><circle cx="70.0" cy="208.3" r="3.6" fill="#1d4e6f"/><circle cx="265.0" cy="181.5" r="3.6" fill="#1d4e6f"/><circle cx="460.0" cy="149.6" r="3.6" fill="#1d4e6f"/><circle cx="655.0" cy="117.8" r="3.6" fill="#1d4e6f"/><circle cx="850.0" cy="83.6" r="3.6" fill="#1d4e6f"/><polyline points="70.0,258.3 265.0,214.3 460.0,159.9 655.0,121.0 850.0,84.0" fill="none" stroke="#2f6b52" stroke-width="2.4"/><circle cx="70.0" cy="258.3" r="3.6" fill="#2f6b52"/><circle cx="265.0" cy="214.3" r="3.6" fill="#2f6b52"/><circle cx="460.0" cy="159.9" r="3.6" fill="#2f6b52"/><circle cx="655.0" cy="121.0" r="3.6" fill="#2f6b52"/><circle cx="850.0" cy="84.0" r="3.6" fill="#2f6b52"/><rect x="-6.0" y="290.0" width="152.0" height="22" rx="3" fill="#2f6b52" opacity="0.78"/><text x="70.0" y="305.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">PASS</text><text x="70.0" y="328.0" text-anchor="middle" font-size="10" fill="#5f6772">0.05</text><rect x="189.0" y="290.0" width="152.0" height="22" rx="3" fill="#2f6b52" opacity="0.78"/><text x="265.0" y="305.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">PASS</text><text x="265.0" y="328.0" text-anchor="middle" font-size="10" fill="#5f6772">0.1</text><rect x="384.0" y="290.0" width="152.0" height="22" rx="3" fill="#b0792c" opacity="0.78"/><text x="460.0" y="305.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">REVI</text><text x="460.0" y="328.0" text-anchor="middle" font-size="10" fill="#5f6772">0.2</text><rect x="579.0" y="290.0" width="152.0" height="22" rx="3" fill="#98472e" opacity="0.78"/><text x="655.0" y="305.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">VIOL</text><text x="655.0" y="328.0" text-anchor="middle" font-size="10" fill="#5f6772">0.3</text><rect x="774.0" y="290.0" width="152.0" height="22" rx="3" fill="#98472e" opacity="0.78"/><text x="850.0" y="305.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">VIOL</text><text x="850.0" y="328.0" text-anchor="middle" font-size="10" fill="#5f6772">0.4</text><text x="20" y="360" font-size="10" fill="#8b9099">色带为四档判定；绿带/红虚线为 du_eff。上界与一步真实分离处即 R32 的「外逼近保守性」区间。</text></svg><figcaption><b>图 1</b>　扫描趋势与四档判定色带。</figcaption></figure>
+
+<h2>逐点结果</h2>
+<table><thead><tr><th>dt</th><th>判定</th><th>上界</th>
+<th>一步真实</th><th>sound</th><th>体积</th><th>退出码</th></tr></thead>
+<tbody><tr><td>0.05</td><td><b>PASS</b></td><td>0.3143</td><td>0.0953</td><td>是</td><td>7.2439</td><td>0</td></tr><tr><td>0.1</td><td><b>PASS</b></td><td>0.4314</td><td>0.2880</td><td>是</td><td>9.1159</td><td>0</td></tr><tr><td>0.2</td><td><b>REVIEW</b></td><td>0.5713</td><td>0.5262</td><td>是</td><td>7.5730</td><td>0</td></tr><tr><td>0.3</td><td><b>VIOLATION</b></td><td>0.7106</td><td>0.6968</td><td>是</td><td>5.2020</td><td>2</td></tr><tr><td>0.4</td><td><b>VIOLATION</b></td><td>0.8607</td><td>0.8588</td><td>是</td><td>3.6014</td><td>2</td></tr></tbody></table>
+
+<h2>参数敏感度（±10%）</h2>
+<figure><svg viewBox="0 0 900 330" role="img" aria-label="敏感度排序"><rect width="900" height="330" fill="#fff"/><text x="20" y="26" font-size="12" font-weight="700">±10% 单因素扰动：sound 上界变化（负 = 更安全）</text><text x="20" y="68.0" font-size="11" font-weight="700" fill="#1d4e6f">K3</text><line x1="500.0" y1="55.0" x2="500.0" y2="78.0" stroke="#dcd8cf"/><rect x="500.0" y="58.0" width="310.0" height="15" fill="#2f6b52" opacity="0.8"/><rect x="348.7" y="58.0" width="151.3" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="70.0" font-size="10" font-weight="700" fill="#5f6772">0.1025</text><text x="860" y="70.0" font-size="9" fill="#8b9099">增大</text><text x="20" y="100.0" font-size="11" font-weight="700" fill="#1d4e6f">K1</text><line x1="500.0" y1="87.0" x2="500.0" y2="110.0" stroke="#dcd8cf"/><rect x="413.5" y="90.0" width="86.5" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="90.0" width="168.5" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="102.0" font-size="10" font-weight="700" fill="#5f6772">0.0557</text><text x="860" y="102.0" font-size="9" fill="#8b9099">减小</text><text x="20" y="132.0" font-size="11" font-weight="700" fill="#1d4e6f">du_eff</text><line x1="500.0" y1="119.0" x2="500.0" y2="142.0" stroke="#dcd8cf"/><rect x="423.0" y="122.0" width="77.0" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="122.0" width="167.6" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="134.0" font-size="10" font-weight="700" fill="#5f6772">0.0554</text><text x="860" y="134.0" font-size="9" fill="#8b9099">减小</text><text x="20" y="164.0" font-size="11" font-weight="700" fill="#1d4e6f">Q</text><line x1="500.0" y1="151.0" x2="500.0" y2="174.0" stroke="#dcd8cf"/><rect x="500.0" y="154.0" width="76.7" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="154.0" width="165.9" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="166.0" font-size="10" font-weight="700" fill="#5f6772">0.0549</text><text x="860" y="166.0" font-size="9" fill="#8b9099">减小</text><text x="20" y="196.0" font-size="11" font-weight="700" fill="#1d4e6f">W</text><line x1="500.0" y1="183.0" x2="500.0" y2="206.0" stroke="#dcd8cf"/><rect x="462.7" y="186.0" width="37.3" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="186.0" width="148.5" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="198.0" font-size="10" font-weight="700" fill="#5f6772">0.0491</text><text x="860" y="198.0" font-size="9" fill="#8b9099">减小</text><text x="20" y="228.0" font-size="11" font-weight="700" fill="#1d4e6f">K2</text><line x1="500.0" y1="215.0" x2="500.0" y2="238.0" stroke="#dcd8cf"/><rect x="500.0" y="218.0" width="139.4" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="218.0" width="1.3" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="230.0" font-size="10" font-weight="700" fill="#5f6772">0.0461</text><text x="860" y="230.0" font-size="9" fill="#8b9099">增大</text><text x="20" y="260.0" font-size="11" font-weight="700" fill="#1d4e6f">u_max</text><line x1="500.0" y1="247.0" x2="500.0" y2="270.0" stroke="#dcd8cf"/><rect x="500.0" y="250.0" width="55.9" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="250.0" width="17.5" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="262.0" font-size="10" font-weight="700" fill="#5f6772">0.0185</text><text x="860" y="262.0" font-size="9" fill="#8b9099">增大</text><text x="20" y="292.0" font-size="11" font-weight="700" fill="#1d4e6f">dt</text><line x1="500.0" y1="279.0" x2="500.0" y2="302.0" stroke="#dcd8cf"/><rect x="500.0" y="282.0" width="21.4" height="15" fill="#2f6b52" opacity="0.8"/><rect x="500.0" y="282.0" width="48.0" height="15" fill="#98472e" opacity="0.8"/><text x="830" y="294.0" font-size="10" font-weight="700" fill="#5f6772">0.0159</text><text x="860" y="294.0" font-size="9" fill="#8b9099">减小</text><text x="20" y="308" font-size="10" fill="#8b9099">绿 = 减小参数带来的上界变化，红 = 增大参数；右列为建议调整方向。4 个参数在该幅度内改变判定档位。</text></svg><figcaption><b>图 2</b>　单因素扰动排序与建议方向。</figcaption></figure>
+<table><thead><tr><th>参数</th><th>基准</th><th>Δ−</th><th>Δ+</th>
+<th>敏感度</th><th>建议</th><th>改变档位</th></tr></thead><tbody><tr><td><b>K3</b></td><td>0.8</td><td>+0.1025</td><td>-0.0500</td><td>0.1025</td><td>增大</td><td>是</td></tr><tr><td><b>K1</b></td><td>0.6451</td><td>-0.0286</td><td>+0.0557</td><td>0.0557</td><td>减小</td><td>是</td></tr><tr><td><b>du_eff</b></td><td>0.55</td><td>-0.0255</td><td>+0.0554</td><td>0.0554</td><td>减小</td><td>否</td></tr><tr><td><b>Q</b></td><td>0.2</td><td>+0.0254</td><td>+0.0549</td><td>0.0549</td><td>减小</td><td>否</td></tr><tr><td><b>W</b></td><td>0.2184</td><td>-0.0123</td><td>+0.0491</td><td>0.0491</td><td>减小</td><td>是</td></tr><tr><td><b>K2</b></td><td>1.019</td><td>+0.0461</td><td>+0.0004</td><td>0.0461</td><td>增大</td><td>是</td></tr><tr><td><b>u_max</b></td><td>1.6</td><td>+0.0185</td><td>+0.0058</td><td>0.0185</td><td>增大</td><td>否</td></tr><tr><td><b>dt</b></td><td>0.2</td><td>+0.0071</td><td>+0.0159</td><td>0.0159</td><td>减小</td><td>否</td></tr></tbody></table>
+<p class="small">口径：Δ 为 sound 上界相对基准 0.5713 的变化；
+负 = 更安全。扫描模式跳过 K3 邻域，判定语义与单点体检一致。</p>
+
+<div class="disc"><b>免责声明</b>　离线数值体检，不是形式化证明或安全认证材料。参数为工程设定、未做实测标定；w 为合成 ±W 端点；闭环为数值仿真、非硬件在环；不动点是 H-rep 模板下的数值启发式。扫描模式跳过 K3 邻域，每点判定语义与单点体检一致。</div>
+<footer>量化控制回路速率约束体检 MVP · 设计空间扫描｜离线数值体检，非安全认证材料</footer>
+</div></body></html>

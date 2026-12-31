@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>速率约束体检 · REVIEW</title><style>
+:root{--paper:#faf9f6;--ink:#22262c;--muted:#5f6772;--faint:#8b9099;--line:#dcd8cf;
+--accent:#1d4e6f;--ok:#2f6b52;--warn:#b0792c;--critical:#98472e;--panel:#f2f0ea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px 70px}
+header{padding:42px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:26px;margin:8px 0 6px}h2{font-size:19px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.small{font-size:12.5px;color:var(--muted)}p{margin:0 0 10px}
+.verdict{border-left:5px solid var(--accent);padding:16px 20px;margin:20px 0;background:var(--panel)}
+.verdict.ok{border-color:var(--ok)}.verdict.warn{border-color:var(--warn)}
+.verdict.critical{border-color:var(--critical)}.verdict.info{border-color:var(--accent)}
+.vtag{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12px;
+ padding:2px 9px;border:1px solid currentColor;border-radius:10px;margin-right:10px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.critical{color:var(--critical)}.info{color:var(--accent)}
+h3{font-size:15px;margin:18px 0 6px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left}
+th{background:var(--panel);font-size:12px}
+figure{margin:14px 0}figure svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+figcaption{font-size:12px;color:var(--muted);padding:6px 2px}
+ul{margin:6px 0 12px;padding-left:22px}li{margin:3px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--panel);padding:1px 4px}
+.disc{border:1px dashed var(--critical);padding:12px 16px;margin:22px 0;font-size:12.5px;color:var(--muted)}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+@media print{.wrap{padding:0}}
+</style></head>
+<body><div class="wrap">
+<header><p class="kicker">Quantized-loop rate-constraint check · MVP 0.1.0</p>
+<h1>量化控制回路速率约束体检报告</h1>
+<p class="small">结果摘要 84393ad2823e7d6e ｜ 耗时 1.37s ｜
+产品版本 0.2.0</p></header>
+
+<div class="verdict warn">
+<span class="vtag warn">REVIEW</span>
+<b>外逼近保守性，需复核</b>
+<p style="margin-top:8px">上界 0.5713 &gt; du_eff 0.5500，但一步真实 0.5262 未越限且 soundness 成立；超界来自方向集/模板外逼近，不是物理违反。</p></div>
+
+<figure><svg viewBox="0 0 900 200" role="img" aria-label="上界与真实值对照"><rect width="900" height="200" fill="#fff"/><text x="20" y="24" font-size="12" font-weight="700">一步 sound 上界 / 一步真实峰值 / du_eff</text><line x1="731.0" y1="62.0" x2="731.0" y2="130.0" stroke="#1d4e6f" stroke-width="2.4"/><text x="731.0" y="54.0" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4e6f">上界</text><line x1="678.9" y1="62.0" x2="678.9" y2="130.0" stroke="#2f6b52" stroke-width="2.4"/><text x="678.9" y="41.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2f6b52">真实</text><line x1="706.4" y1="62.0" x2="706.4" y2="130.0" stroke="#98472e" stroke-width="2.4"/><text x="706.4" y="28.0" text-anchor="middle" font-size="10" font-weight="700" fill="#98472e">限幅</text><text x="20" y="148.0" font-size="11" font-weight="700" fill="#1d4e6f">上界 F(rate)  0.5713</text><text x="320" y="148.0" font-size="11" font-weight="700" fill="#2f6b52">一步真实  0.5262</text><text x="620" y="148.0" font-size="11" font-weight="700" fill="#98472e">du_eff  0.5500</text><rect x="70.0" y="90.0" width="780.0" height="12" fill="#eeeae2" rx="3"/><rect x="70.0" y="90.0" width="636.4" height="12" fill="#2f6b52" opacity="0.16" rx="3"/><text x="20" y="178" font-size="10" fill="#8b9099">绿带 = du_eff 允许区；soundness 成立 = 一步真实不越过上界。多步自由演化峰值不参与判定。</text></svg><figcaption><b>图 1</b>　判定依据：上界 / 一步真实 /
+限幅三线对照。</figcaption></figure>
+
+<h2>建议动作</h2><ul><li>加密方向集或换模板后重跑</li><li>若需放行结论，补实测标定与硬件在环验证</li></ul>
+
+<h2>证据与口径</h2>
+<table><thead><tr><th>字段</th><th>值</th></tr></thead><tbody><tr><td><b>ap_invariant_with_K</b></td><td>True</td></tr><tr><td><b>ap_max_abs_diff</b></td><td>0.0</td></tr><tr><td><b>nu</b></td><td>9</td></tr><tr><td><b>soundness_holds</b></td><td>True</td></tr><tr><td><b>sup_rate_max</b></td><td>0.571259</td></tr><tr><td><b>one_step_true_ky_peak</b></td><td>0.526189</td></tr><tr><td><b>multi_step_free_ky_peak</b></td><td>0.55</td></tr><tr><td><b>clipped</b></td><td>[&#x27;rate+&#x27;, &#x27;rate-&#x27;]</td></tr><tr><td><b>clipped_rate</b></td><td>True</td></tr><tr><td><b>cap_closed</b></td><td>False</td></tr><tr><td><b>fixpoint_status</b></td><td>maxiter</td></tr><tr><td><b>fixpoint_iterations</b></td><td>100</td></tr><tr><td><b>fixpoint_last_delta</b></td><td>6.999042621580465e-05</td></tr><tr><td><b>volume_3d</b></td><td>7.573</td></tr><tr><td><b>n_physical_init</b></td><td>99</td></tr><tr><td><b>n_closed_windows</b></td><td>2</td></tr></tbody></table>
+<p class="small">口径：F(rate) 为<b>一步后</b>在 rate 法向上的 sound 支撑上界，
+取双侧 max(rate+, rate−)；可比的是一步真实 |KV·y′|，
+不是多步自由演化峰值。不动点为 H-rep 模板下的数值启发式。</p>
+
+<figure><svg viewBox="0 0 900 210" role="img" aria-label="K3 邻域扫描"><rect width="900" height="210" fill="#fff"/><text x="20" y="24" font-size="12" font-weight="700">K3 邻域：cap 闭合窗口与双侧上界</text><rect x="101.0" y="60.0" width="48" height="80.0" fill="#98472e" opacity="0.78"/><text x="125.0" y="54.0" text-anchor="middle" font-size="9" font-weight="700" fill="#98472e">0.814</text><text x="125.0" y="158" text-anchor="middle" font-size="9.5" fill="#5f6772">0.40</text><text x="125.0" y="174" text-anchor="middle" font-size="9" fill="#98472e">截断</text><rect x="231.0" y="67.3" width="48" height="72.7" fill="#98472e" opacity="0.78"/><text x="255.0" y="61.3" text-anchor="middle" font-size="9" font-weight="700" fill="#98472e">0.740</text><text x="255.0" y="158" text-anchor="middle" font-size="9.5" fill="#5f6772">0.58</text><text x="255.0" y="174" text-anchor="middle" font-size="9" fill="#98472e">截断</text><rect x="361.0" y="83.9" width="48" height="56.1" fill="#98472e" opacity="0.78"/><text x="385.0" y="77.9" text-anchor="middle" font-size="9" font-weight="700" fill="#98472e">0.571</text><text x="385.0" y="158" text-anchor="middle" font-size="9.5" fill="#5f6772">0.80</text><text x="385.0" y="174" text-anchor="middle" font-size="9" fill="#98472e">截断</text><rect x="491.0" y="89.0" width="48" height="51.0" fill="#2f6b52" opacity="0.78"/><text x="515.0" y="83.0" text-anchor="middle" font-size="9" font-weight="700" fill="#2f6b52">0.519</text><text x="515.0" y="158" text-anchor="middle" font-size="9.5" fill="#5f6772">0.90</text><text x="515.0" y="174" text-anchor="middle" font-size="9" fill="#2f6b52">闭合</text><rect x="621.0" y="97.8" width="48" height="42.2" fill="#2f6b52" opacity="0.78"/><text x="645.0" y="91.8" text-anchor="middle" font-size="9" font-weight="700" fill="#2f6b52">0.429</text><text x="645.0" y="158" text-anchor="middle" font-size="9.5" fill="#5f6772">1.00</text><text x="645.0" y="174" text-anchor="middle" font-size="9" fill="#2f6b52">闭合</text><rect x="751.0" y="68.1" width="48" height="71.9" fill="#98472e" opacity="0.78"/><text x="775.0" y="62.1" text-anchor="middle" font-size="9" font-weight="700" fill="#98472e">0.732</text><text x="775.0" y="158" text-anchor="middle" font-size="9.5" fill="#5f6772">1.20</text><text x="775.0" y="174" text-anchor="middle" font-size="9" fill="#98472e">截断</text><line x1="60.0" y1="140" x2="840.0" y2="140" stroke="#8b9099"/><text x="20" y="200" font-size="10" fill="#8b9099">横轴 K3；闭合只来自约束法向旋转（Ap 与 K 解析无关），不是动力学改善。</text></svg><figcaption><b>图 2</b>　K3 邻域闭合窗口。</figcaption></figure>
+
+<h2>本次输入</h2>
+<table><thead><tr><th>参数</th><th>值</th><th>含义</th></tr></thead><tbody><tr><td><b>dt</b></td><td>0.2</td><td class='small'>控制周期 / 离散步长</td></tr><tr><td><b>du_eff</b></td><td>0.55</td><td class='small'>执行器速率限幅 |Δu*| ≤ du_eff</td></tr><tr><td><b>Q</b></td><td>0.2</td><td class='small'>量化半步长（格点间距 2Q，残差 |q| ≤ Q）</td></tr><tr><td><b>W</b></td><td>0.218359</td><td class='small'>有界外生扰动 |w| ≤ W</td></tr><tr><td><b>u_max</b></td><td>1.6</td><td class='small'>控制幅值上限</td></tr><tr><td><b>K1</b></td><td>0.64508145</td><td class='small'>增益 K 第 1 分量</td></tr><tr><td><b>K2</b></td><td>1.01881023</td><td class='small'>增益 K 第 2 分量</td></tr><tr><td><b>K3</b></td><td>0.8</td><td class='small'>增益 K 第 3 分量（扫描中心）</td></tr><tr><td><b>iters</b></td><td>100</td><td class='small'>模板不动点最大迭代次数</td></tr><tr><td><b>n_traj</b></td><td>200</td><td class='small'>一步真实闭环初态样本数</td></tr><tr><td><b>n_steps</b></td><td>20</td><td class='small'>自由演化记录步数（仅作参考，不参与判定）</td></tr><tr><td><b>tol</b></td><td>1e-08</td><td class='small'>不动点收敛阈值</td></tr></tbody></table>
+
+<div class="disc"><b>免责声明</b>　本结果是离线数值体检，不是形式化证明或安全认证材料。参数为用户输入的工程设定，未做实测标定；w 为合成 ±W 端点；闭环为数值仿真、非硬件在环；不动点是 H-rep 模板下的数值启发式。
+<br>结果可复现：同一输入与版本产生同一摘要 84393ad2823e7d6e。</div>
+<footer>量化控制回路速率约束体检 MVP · 离线数值体检，非安全认证材料</footer>
+</div></body></html>

@@ -1,0 +1,237 @@
+{
+  "product": "量化控制回路速率约束体检 MVP · 批量候选对比",
+  "version": "0.3.0",
+  "mode": "batch",
+  "comparison": {
+    "rows": [
+      {
+        "label": "基准",
+        "params": {
+          "dt": 0.2,
+          "du_eff": 0.55,
+          "Q": 0.2,
+          "W": 0.218359,
+          "u_max": 1.6,
+          "K1": 0.64508145,
+          "K2": 1.01881023,
+          "K3": 0.8,
+          "iters": 100,
+          "n_traj": 200,
+          "n_steps": 20,
+          "tol": 1e-08
+        },
+        "verdict": "REVIEW",
+        "severity": "warn",
+        "exit_code": 0,
+        "reason": "上界 0.5713 > du_eff 0.5500，但一步真实 0.5262 未越限且 soundness 成立；超界来自方向集/模板外逼近，不是物理违反。",
+        "actions": [
+          "加密方向集或换模板后重跑",
+          "若需放行结论，补实测标定与硬件在环验证"
+        ],
+        "sup_rate_max": 0.571259,
+        "one_step_true_ky_peak": 0.526189,
+        "du_eff": 0.55,
+        "margin_abs": -0.021259,
+        "margin_norm": -0.038653,
+        "soundness_holds": true,
+        "clipped_rate": true,
+        "cap_closed": false,
+        "volume_3d": 7.573,
+        "fixpoint_status": "maxiter",
+        "n_physical_init": 99,
+        "ap_invariant_with_K": true,
+        "digest": "4039ebac48c594fa"
+      },
+      {
+        "label": "缩短周期",
+        "params": {
+          "dt": 0.05,
+          "du_eff": 0.55,
+          "Q": 0.2,
+          "W": 0.218359,
+          "u_max": 1.6,
+          "K1": 0.64508145,
+          "K2": 1.01881023,
+          "K3": 0.8,
+          "iters": 100,
+          "n_traj": 200,
+          "n_steps": 20,
+          "tol": 1e-08
+        },
+        "verdict": "PASS",
+        "severity": "ok",
+        "exit_code": 0,
+        "reason": "一步 sound 上界 0.3143 ≤ du_eff 0.5500，模板在该参数点一步不变；一步真实峰值也在其下。",
+        "actions": [
+          "可作为离线体检的通过记录",
+          "换参数或接入实测数据后需重跑"
+        ],
+        "sup_rate_max": 0.314318,
+        "one_step_true_ky_peak": 0.095287,
+        "du_eff": 0.55,
+        "margin_abs": 0.235682,
+        "margin_norm": 0.428513,
+        "soundness_holds": true,
+        "clipped_rate": false,
+        "cap_closed": false,
+        "volume_3d": 7.2439,
+        "fixpoint_status": "maxiter",
+        "n_physical_init": 106,
+        "ap_invariant_with_K": true,
+        "digest": "9af95d56835ccb68"
+      },
+      {
+        "label": "放宽限幅",
+        "params": {
+          "dt": 0.2,
+          "du_eff": 0.8,
+          "Q": 0.2,
+          "W": 0.218359,
+          "u_max": 1.6,
+          "K1": 0.64508145,
+          "K2": 1.01881023,
+          "K3": 0.8,
+          "iters": 100,
+          "n_traj": 200,
+          "n_steps": 20,
+          "tol": 1e-08
+        },
+        "verdict": "PASS",
+        "severity": "ok",
+        "exit_code": 0,
+        "reason": "一步 sound 上界 0.6268 ≤ du_eff 0.8000，模板在该参数点一步不变；一步真实峰值也在其下。",
+        "actions": [
+          "可作为离线体检的通过记录",
+          "换参数或接入实测数据后需重跑"
+        ],
+        "sup_rate_max": 0.626815,
+        "one_step_true_ky_peak": 0.585957,
+        "du_eff": 0.8,
+        "margin_abs": 0.173185,
+        "margin_norm": 0.216481,
+        "soundness_holds": true,
+        "clipped_rate": false,
+        "cap_closed": true,
+        "volume_3d": 9.8424,
+        "fixpoint_status": "maxiter",
+        "n_physical_init": 99,
+        "ap_invariant_with_K": true,
+        "digest": "7638cafd7a78f313"
+      },
+      {
+        "label": "细量化",
+        "params": {
+          "dt": 0.2,
+          "du_eff": 0.55,
+          "Q": 0.1,
+          "W": 0.218359,
+          "u_max": 1.6,
+          "K1": 0.64508145,
+          "K2": 1.01881023,
+          "K3": 0.8,
+          "iters": 100,
+          "n_traj": 200,
+          "n_steps": 20,
+          "tol": 1e-08
+        },
+        "verdict": "PASS",
+        "severity": "ok",
+        "exit_code": 0,
+        "reason": "一步 sound 上界 0.4199 ≤ du_eff 0.5500，模板在该参数点一步不变；一步真实峰值也在其下。",
+        "actions": [
+          "可作为离线体检的通过记录",
+          "换参数或接入实测数据后需重跑"
+        ],
+        "sup_rate_max": 0.41993,
+        "one_step_true_ky_peak": 0.346828,
+        "du_eff": 0.55,
+        "margin_abs": 0.13007,
+        "margin_norm": 0.236491,
+        "soundness_holds": true,
+        "clipped_rate": false,
+        "cap_closed": true,
+        "volume_3d": 4.1983,
+        "fixpoint_status": "maxiter",
+        "n_physical_init": 96,
+        "ap_invariant_with_K": true,
+        "digest": "4f136f904db624ef"
+      },
+      {
+        "label": "大周期",
+        "params": {
+          "dt": 0.3,
+          "du_eff": 0.55,
+          "Q": 0.2,
+          "W": 0.218359,
+          "u_max": 1.6,
+          "K1": 0.64508145,
+          "K2": 1.01881023,
+          "K3": 0.8,
+          "iters": 100,
+          "n_traj": 200,
+          "n_steps": 20,
+          "tol": 1e-08
+        },
+        "verdict": "VIOLATION",
+        "severity": "critical",
+        "exit_code": 2,
+        "reason": "上界 0.7106 与一步真实峰值 0.6968 都超过 du_eff 0.5500；这不是外逼近保守性，而是该参数点下的真实越界。",
+        "actions": [
+          "缩短控制周期（当前 dt=0.3）：R32 中 dt=0.30 触发真实越界",
+          "收紧扰动界（当前 W=0.218359）：W=0.50 在 R32 中触发真实越界",
+          "或换增益 K3 扫描找闭合窗口（注意 Ap 与 K 无关，闭合只来自约束法向旋转，不是动力学改善）"
+        ],
+        "sup_rate_max": 0.710582,
+        "one_step_true_ky_peak": 0.696813,
+        "du_eff": 0.55,
+        "margin_abs": -0.160582,
+        "margin_norm": -0.291967,
+        "soundness_holds": true,
+        "clipped_rate": true,
+        "cap_closed": false,
+        "volume_3d": 5.202,
+        "fixpoint_status": "converged",
+        "n_physical_init": 99,
+        "ap_invariant_with_K": true,
+        "digest": "8b3399562b27e86b"
+      }
+    ],
+    "ranking": [
+      "缩短周期",
+      "细量化",
+      "放宽限幅",
+      "基准",
+      "大周期"
+    ],
+    "recommendation": "缩短周期",
+    "summary": {
+      "n_configs": 5,
+      "counts": {
+        "PASS": 3,
+        "REVIEW": 1,
+        "VIOLATION": 1,
+        "RECALIBRATE": 0
+      },
+      "mixed_limits": true,
+      "distinct_du_eff": [
+        0.55,
+        0.8
+      ],
+      "worst_verdict": "VIOLATION",
+      "worst_exit_code": 2,
+      "n_violation": 1,
+      "all_sound": true,
+      "all_ap_invariant": true,
+      "margin_norm_min": -0.291967,
+      "margin_norm_max": 0.428513,
+      "recommended_margin_norm": 0.428513,
+      "ranking_rule": "档位秩 PASS>REVIEW>VIOLATION>RECALIBRATE → soundness → 归一化裕度降序 → 体积降序"
+    },
+    "warnings": [
+      "候选的 du_eff 不全相同：绝对裕度是不同尺子上的量，跨方案请只看归一化裕度 (du_eff−ub)/du_eff；绝对裕度列仅作同限幅内的参考。"
+    ],
+    "elapsed_s": 1.23
+  },
+  "disclaimer": "离线数值体检，不是形式化证明或安全认证材料。参数为工程设定、未做实测标定；w 为合成 ±W 端点；闭环为数值仿真、非硬件在环；不动点是 H-rep 模板下的数值启发式。批量模式跳过 K3 邻域，每点判定语义与单点体检一致；跨 du_eff 的绝对裕度不可直接比较。",
+  "digest": "ea107216fec20087"
+}

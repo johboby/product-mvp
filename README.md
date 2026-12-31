@@ -3,7 +3,7 @@
 > 产品 MVP 定义与验收交付包：产品 MVP 的定义验收文档 + 可运行的 product_mvp Python 包（产品简报构建、扫描、批处理与报告输出）。
 
 **在线阅读**：[GitHub](https://github.com/johboby/product-mvp) ｜ [Gitee](https://gitee.com/deepcy/product-mvp) ｜ [GitCode](https://gitcode.com/a313136031/product-mvp)
-**详细文档**：[docs/index.md](docs/index.md) ｜ [Wiki](https://github.com/johboby/product-mvp/wiki)
+**详细文档**：[docs/index.md](docs/index.md)
 
 ## 项目简介
 
